@@ -126,8 +126,42 @@ const jobs = [
 const inputJob = document.querySelector('#job-type');
 const inputLocation = document.querySelector('#location');
 const searchButton = document.querySelector('#search-btn');
-
-
+const resultsDiv = document.querySelector ('#results');
+searchButton.addEventListener ('click', function () {
+  const titleValue = inputJob.value;
+  const locationValue = inputLocation.value;
+  const risultati = cercaLavori (titleValue, locationValue);
+  resultsDiv.innerHTML = '<h3>Risultati</h3>';
+  resultsDiv.innerHTML += `<p><strong>Totale risultati trovati:</strong> ${risultati.count}</p>`;
+  if (risultati.count === 0) {
+    resultsDiv.innerHTML += '<p>Nessun risultato trovato.</p>';
+} else {
+   let tableHTML = `
+      <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Titolo</th>
+            <th>Località</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+    for (let i = 0; i < risultati.result.length; i++) {
+      const job = risultati.result[i];
+      tableHTML += `
+        <tr>
+          <td>${job.title}</td>
+          <td>${job.location}</td>
+        </tr>
+      `;
+    }
+    tableHTML += `
+        </tbody>
+      </table>
+    `;
+    resultsDiv.innerHTML += tableHTML;
+  }
+});
 
 function cercaLavori (title, location) {
     let result = [];
@@ -138,7 +172,6 @@ function cercaLavori (title, location) {
     }
     return {result: result, count: result.length};
 }
-console.log (cercaLavori("software", "US"));
-console.log ("Java script collegato!")
+
 
 

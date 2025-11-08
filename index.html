@@ -3,26 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Dream Job</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>Trova il lavoro dei tuoi sogni</h1>
+        <div class="left">
+            <div class="logo-bg">
+                <img src="assets/image.png" alt="logo">
+            </div>
+            <a href="">Homepage</a>
+            <a href="">Recensioni</a>
+            <a href="">Esplora stipendi</a>
+        </div>
+        <div class="right">
+            <a href="">Accedi</a>
+            <a href="">Dream Job Aziende / Pubblica un annuncio</a>
+        </div>
     </header>
-    <div>
-        <label for="job-type">Che lavoro stai cercando?</label>
-        <input type="text" id="job-type" placeholder="Es. Software Developer">
+    <main>
+        <div>
+            <h1>Trova il lavoro dei tuoi sogni</h1>
+        </div>
+        <div id="form">
+            <label for="job-type">Che lavoro stai cercando?</label>
+            <input type="text" id="job-type" placeholder="Es. Software Developer">
 
-        <label for="location">Dove lo stai cercando?</label>
-        <input type="text" id="location" placeholder="Es. Roma">
+            <label for="location">Dove lo stai cercando?</label>
+            <input type="text" id="location" placeholder="Es. Roma">
 
-        <button id="search-btn">Cerca</button>
-    </div>
+            <button id="search-btn">Cerca</button>
+        </div>
+        
+
+        <div id="results">
+            <h3>Risultati</h3>
+        </div>
+    </main>
     
 
-    <div id="results">
-        <h3>Risultati</h3>
-    </div>
+    <footer>
+        <div class="footer-links">
+            <a href="#">Chi siamo</a> |
+            <a href="#">Lavora con noi</a> |
+            <a href="#">Contatti</a>
+        </div>
+        <p>© 2025 DreamJob. Tutti i diritti riservati.</p>
+    </footer>
+
 
     <script src="script.js"></script>
 </body>
